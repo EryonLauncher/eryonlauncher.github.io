@@ -152,7 +152,9 @@
           </div>
           <img src="images/perfiles.png" alt="Configuración">
         </div>
-        <div class="gallery" style="margin-top:32px">
+        <div style="display:flex;align-items:center;gap:12px">
+  <button id="prevImg" class="btn btn-secondary" type="button">‹</button>
+  <div class="gallery" style="flex:1;margin-top:32px">
           <img src="images/modpackcofiguracion.png" alt="Panel principal">
           <img src="images/eventos.png" alt="Selector de versiones">
           <img src="images/modsforgemodrith.png" alt="Java">
@@ -161,6 +163,8 @@
           <img src="images/mopdpack mis instalaciones.png" alt="Acerca de">
         </div>
       </div>
+  </div>
+  <button id="nextImg" class="btn btn-secondary" type="button">›</button>
     </section>
 
     <section id="descargas">
@@ -303,6 +307,12 @@
           el.textContent = (rel.body||"Sin notas disponibles.").slice(0,1200);
         }catch(e){ el.textContent="No se pudieron cargar las notas."; }
       })();
+      const gal=document.querySelector(".gallery");
+      const prev=document.getElementById("prevImg");
+      const next=document.getElementById("nextImg");
+      function scrollByImg(dir){ if(!gal) return; const w=gal.clientWidth*0.85+14; gal.scrollBy({left:dir*w,behavior:"smooth"}); }
+      if(prev) prev.addEventListener("click",()=>scrollByImg(-1));
+      if(next) next.addEventListener("click",()=>scrollByImg(1));
       document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     })();
   </script>
