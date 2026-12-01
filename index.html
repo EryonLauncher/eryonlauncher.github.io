@@ -17,12 +17,12 @@
   <meta property="og:image" content="https://eryonlauncher.github.io/images/paginainicio.png">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    :root{--bg:#05090a;--panel:#0b1210;--text:#f2f7f3;--muted:#9aa8a0;--accent:#52e08a;--accent2:#1b9e52;--border:#1a2620;--max:1240px}
+    :root{--bg:#05090a;--panel:#0b1210;--text:#f2f7f3;--muted:#9aa8a0;--accent:#52e08a;--accent2:#1b9e52;--border:#1a2620;--max:1180px}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:72px}
     body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
     a{color:inherit;text-decoration:none}
-    .wrap{width:min(var(--max),calc(100%-64px));margin-inline:auto}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
     header{position:sticky;top:0;z-index:20;background:rgba(5,9,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
     .nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:24px}
     .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:13px}
@@ -33,9 +33,9 @@
     .btn:hover{transform:translateY(-1px)}
     .btn-primary{background:var(--accent2);color:#03110a;border-color:var(--accent2);box-shadow:0 10px 28px rgba(27,158,82,.35)}
     .btn-secondary{background:transparent;color:var(--text)}
-    .hero{padding:100px 0 80px;position:relative;overflow:hidden}
+    .hero{padding:76px 0 64px;position:relative;overflow:hidden}
     .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 70% 20%,rgba(35,120,70,.25),transparent);pointer-events:none}
-    .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;position:relative}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:42px;align-items:center;position:relative}
     .eyebrow{display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:999px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
     h1{font-size:clamp(40px,6vw,68px);line-height:1.0;margin:0 0 20px;letter-spacing:-.04em;font-weight:800}
     .hero p{color:var(--muted);max-width:560px;margin:0 0 28px;font-size:15px}
@@ -45,7 +45,7 @@
     .screenshot{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 28px 70px rgba(0,0,0,.55)}
     .screenshot img{width:100%;display:block}
     .platforms{margin-top:14px;font-size:12px;color:var(--muted)}
-    section{padding:88px 0}
+    section{padding:64px 0}
     h2{font-size:clamp(26px,3.2vw,38px);margin:0 0 12px;letter-spacing:-.02em}
     .section-lead{color:var(--muted);max-width:680px;margin:0 0 40px;font-size:15px}
     .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -53,13 +53,45 @@
     .feature:hover{border-color:var(--accent2);transform:translateY(-2px)}
     .feature h3{margin:0 0 8px;font-size:15px}
     .feature p{margin:0;color:var(--muted);font-size:13px}
-    .feature-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-bottom:48px}
+    .details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+    .detail-card{border:1px solid var(--border);border-radius:12px;padding:22px;background:linear-gradient(145deg,rgba(27,158,82,.14),var(--panel));}
+    .detail-card strong{display:block;color:var(--accent);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+    .detail-card h3{margin:0 0 8px;font-size:16px}
+    .detail-card p{margin:0;color:var(--muted);font-size:13px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+    .step{position:relative;border:1px solid var(--border);border-radius:12px;padding:24px 22px 22px;background:var(--panel);counter-increment:step}
+    .step::before{content:counter(step,decimal-leading-zero);display:block;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;margin-bottom:16px}
+    .step h3{margin:0 0 8px;font-size:16px}
+    .step p{margin:0;color:var(--muted);font-size:13px}
+    .community-event{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+    .event-copy,.event-card{border:1px solid var(--border);border-radius:14px;background:var(--panel);overflow:hidden}
+    .event-copy{padding:30px;background:linear-gradient(145deg,rgba(27,158,82,.18),var(--panel) 72%)}
+    .event-copy h3{font-size:clamp(22px,3vw,32px);margin:0 0 12px}
+    .event-copy p{color:var(--muted);max-width:620px;margin:0 0 20px}
+    .event-list{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+    .event-list li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:13px}
+    .event-list li::before{content:"✓";color:var(--accent);font-weight:800}
+    .event-card img{width:100%;height:180px;object-fit:cover;display:block}
+    .event-card-body{padding:22px}
+    .event-status{display:inline-flex;padding:5px 10px;border:1px solid rgba(82,224,138,.35);border-radius:999px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .event-card h3{margin:0 0 8px;font-size:19px}
+    .event-card p{margin:0;color:var(--muted);font-size:13px}
+    .feature-grid-2{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;margin-bottom:40px}
     .feature-grid-2 img{width:100%;border-radius:12px;border:1px solid var(--border)}
-    .gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.gallery img{flex:0 0 85%;scroll-snap-align:center}
-    .gallery img{width:100%;border-radius:10px;border:1px solid var(--border);display:block;transition:transform .2s}
+    .gallery-shell{position:relative;margin-top:28px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 24px 55px rgba(0,0,0,.35)}
+    .gallery{width:100%;overflow:hidden;padding:0}
+    .gallery img{display:none;width:100%;max-height:600px;object-fit:contain;border:0;border-radius:0;transition:opacity .2s}
+    .gallery img.active{display:block}
+    .gallery-button{position:absolute;top:50%;z-index:2;width:42px;height:42px;padding:0;justify-content:center;border-radius:50%;font-size:24px;transform:translateY(-50%);background:rgba(5,9,10,.78);border-color:rgba(82,224,138,.45)}
+    #prevImg{left:14px}
+    #nextImg{right:14px}
     .gallery img:hover{transform:scale(1.02)}
     .downloads{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
     .info-box{border:1px solid var(--border);border-radius:12px;padding:24px;background:var(--panel)}
+    .download-box{background:linear-gradient(145deg,rgba(27,158,82,.22),var(--panel) 68%);border-color:rgba(82,224,138,.3);box-shadow:0 18px 45px rgba(0,0,0,.25)}
+    .download-stat-label{display:block;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    .download-stat-number{display:block;margin:4px 0 0;font-size:clamp(38px,6vw,62px);line-height:1;font-weight:900;letter-spacing:-.05em;color:var(--text)}
+    .download-stat-caption{display:block;margin:8px 0 22px;color:var(--muted);font-size:13px}
     .info-box dl{margin:0}
     .info-box dt{color:var(--muted);font-size:12px;margin-top:12px}
     .info-box dt:first-child{margin-top:0}
@@ -72,7 +104,10 @@
     .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     .reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}
     .reveal.visible{opacity:1;transform:none}
-    @media(max-width:900px){.hero-grid,.features,.gallery,.downloads,.feature-grid-2{grid-template-columns:1fr}.nav-links{display:none}}
+    @media(max-width:900px){.hero-grid,.features,.downloads,.feature-grid-2{grid-template-columns:1fr}.nav-links{display:none}.hero{padding-top:52px}.gallery img{flex-basis:92%}}
+    @media(max-width:900px){.details-grid,.steps{grid-template-columns:1fr}}
+    @media(max-width:900px){.community-event{grid-template-columns:1fr}}
+    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 28px))}.hero-actions .btn{width:100%;justify-content:center}.hero-grid{gap:28px}section{padding:48px 0}.gallery-button{width:34px;height:34px;font-size:19px}}
   </style>
 </head>
 <body>
@@ -82,11 +117,12 @@
       <nav class="nav-links" aria-label="Navegación">
         <a href="#caracteristicas">Características</a>
         <a href="#interfaz">Interfaz</a>
+        <a href="#eventos">Eventos</a>
+        <a href="comunidad.html">Comunidad</a>
         <a href="#descargas">Descargas</a>
         <a href="#compatibilidad">Compatibilidad</a>
         <a href="#novedades">Novedades</a>
-        <a href="#novedades">Novedades</a>
-        <a href="#faq">FAQ</a>
+        <a href="#faq">Preguntas frecuentes</a>
       </nav>
       <a class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar</a>
     </div>
@@ -106,20 +142,20 @@
           <div class="meta">
             <span>Versión: <b id="versionLabel">Consultando…</b></span>
             <span>Plataforma: <b>Windows 10/11 · 64 bits</b></span>
-            <span id="totalDownloads">Descargas: consultando…</span>
+            <span id="totalDownloads">Descargas: <b id="downloadCount">173</b></span>
           </div>
           <div id="statusMessage" style="margin-top:10px;color:var(--accent);font-size:13px"></div>
           <div class="platforms">Compatible con Windows.</div>
         </div>
         <div class="screenshot reveal">
-          <img src="images/skins.png" alt="Panel principal de Eryon Launcher">
+          <img src="images/paginainicio.png" alt="Pantalla de inicio de Eryon Launcher">
         </div>
       </div>
     </section>
 
     <section id="caracteristicas">
       <div class="wrap">
-        <h2>Elevate your gameplay</h2>
+        <h2>Mejora tu experiencia de juego</h2>
         <p class="section-lead">Combina funciones reales del launcher para una experiencia sencilla y segura.</p>
         <div class="features">
           <div class="feature"><h3>Inicio de sesión Microsoft</h3><p>Conecta tu cuenta compatible con Minecraft Java Edition.</p></div>
@@ -128,8 +164,25 @@
           <div class="feature"><h3>Selección de versiones</h3><p>Consulta versiones estables oficiales.</p></div>
           <div class="feature"><h3>Gestión de Java</h3><p>Comprueba y prepara Java automáticamente.</p></div>
           <div class="feature"><h3>Configuración personalizada</h3><p>RAM, resolución, pantalla completa y más.</p></div>
-          <div class="feature"><h3>Discord Rich Presence</h3><p>Muestra tu actividad cuando está disponible.</p></div>
+          <div class="feature"><h3>Actividad de Discord</h3><p>Muestra tu actividad cuando está disponible.</p></div>
           <div class="feature"><h3>Registros y diagnósticos</h3><p>Información útil para identificar problemas.</p></div>
+        </div>
+        <div class="details-grid">
+          <article class="detail-card">
+            <strong>Todo en un lugar</strong>
+            <h3>Organiza tu biblioteca</h3>
+            <p>Administra cuentas, perfiles, versiones e instalaciones desde una sola interfaz clara.</p>
+          </article>
+          <article class="detail-card">
+            <strong>Más control</strong>
+            <h3>Configura cada partida</h3>
+            <p>Define la memoria, resolución, pantalla completa y la versión de Java que utilizará Minecraft.</p>
+          </article>
+          <article class="detail-card">
+            <strong>Modpacks</strong>
+            <h3>Juega a tu manera</h3>
+            <p>Crea instalaciones independientes para Vanilla, Forge o Fabric sin mezclar configuraciones.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -139,7 +192,7 @@
         <h2>Interfaz real</h2>
         <p class="section-lead">Capturas del programa, sin maquetas.</p>
         <div class="feature-grid-2">
-          <img src="images/jugar con un boton.png" alt="Inicio de sesión">
+          <img src="images/jugar con un boton.png" alt="Pantalla de preparación de partida y selección de versión">
           <div>
             <h3>Inicio de sesión seguro</h3>
             <p class="section-lead">Conecta tu cuenta Microsoft o usa modo no premium. Gestiona varios perfiles desde un solo lugar.</p>
@@ -150,31 +203,71 @@
             <h3>Configuración a tu medida</h3>
             <p class="section-lead">Ajusta RAM, resolución, pantalla completa y opciones avanzadas. Prepara Java automáticamente cuando sea necesario.</p>
           </div>
-          <img src="images/perfiles.png" alt="Configuración">
+          <img src="images/configuracion.png" alt="Pantalla de configuración de Eryon Launcher">
         </div>
-        <div style="display:flex;align-items:center;gap:12px">
-  <button id="prevImg" class="btn btn-secondary" type="button">‹</button>
-  <div class="gallery" style="flex:1;margin-top:32px">
-          <img src="images/modpackcofiguracion.png" alt="Panel principal">
-          <img src="images/eventos.png" alt="Selector de versiones">
-          <img src="images/modsforgemodrith.png" alt="Java">
-          <img src="images/chatamigos.png" alt="Discord Rich Presence">
-          <img src="images/configuracion.png" alt="Registros">
-          <img src="images/mopdpack mis instalaciones.png" alt="Acerca de">
+        <div class="gallery-shell" aria-label="Galería de capturas del launcher">
+  <button id="prevImg" class="btn btn-secondary gallery-button" type="button" aria-label="Imagen anterior">‹</button>
+  <div class="gallery">
+          <img src="images/modpackcofiguracion.png" alt="Detalle de una instalación con mods">
+          <img src="images/eventos.png" alt="Sección de eventos de Eryon Launcher">
+          <img src="images/modsforgemodrith.png" alt="Explorador de mods y modpacks">
+          <img src="images/chatamigos.png" alt="Panel de amigos y chats">
+          <img src="images/configuracion.png" alt="Opciones de configuración del launcher">
+          <img src="images/mopdpack mis instalaciones.png" alt="Lista de instalaciones guardadas">
+        </div>
+  <button id="nextImg" class="btn btn-secondary gallery-button" type="button" aria-label="Imagen siguiente">›</button>
+        </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="wrap">
+        <h2>Empieza en pocos pasos</h2>
+        <p class="section-lead">Configura Eryon una vez y deja que el launcher prepare el resto.</p>
+        <div class="steps">
+          <article class="step"><h3>Descarga Eryon</h3><p>Obtén el instalador más reciente para Windows desde GitHub Releases.</p></article>
+          <article class="step"><h3>Inicia sesión</h3><p>Conecta tu cuenta Microsoft o crea un perfil local para comenzar.</p></article>
+          <article class="step"><h3>Elige y juega</h3><p>Selecciona una versión, ajusta la configuración y lanza Minecraft.</p></article>
         </div>
       </div>
-  </div>
-  <button id="nextImg" class="btn btn-secondary" type="button">›</button>
+    </section>
+
+    <section id="eventos">
+      <div class="wrap">
+        <h2>Eventos de la comunidad</h2>
+        <p class="section-lead">Un espacio para compartir partidas, retos y actividades creadas por la comunidad de Eryon Launcher.</p>
+        <div class="community-event">
+          <div class="event-copy">
+            <h3>Juega, participa y comparte</h3>
+            <p>En esta sección publicaremos los próximos eventos del launcher: torneos, temporadas, desafíos, reuniones y actividades especiales para jugadores.</p>
+            <ul class="event-list">
+              <li>Calendario y fechas de cada actividad.</li>
+              <li>Información del servidor, versión y modpack necesario.</li>
+              <li>Reglas, premios y forma de participación.</li>
+            </ul>
+          </div>
+          <article class="event-card">
+            <img src="images/eventos.png" alt="Vista previa de los eventos de Eryon Launcher">
+            <div class="event-card-body">
+              <span class="event-status">Próximamente</span>
+              <h3>Primer evento comunitario</h3>
+              <p>Estamos preparando la primera actividad oficial de la comunidad. Vuelve pronto para conocer la fecha y cómo participar.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section id="descargas">
       <div class="wrap downloads">
         <div>
-          <h2>Start using Eryon today</h2>
+          <h2>Empieza a usar Eryon hoy</h2>
           <p class="section-lead">Descarga la última versión para Windows y consulta las novedades en GitHub.</p>
           <a id="bottomDownload" class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar Eryon</a>
         </div>
-        <div class="info-box">
+        <div class="info-box download-box">
+          <span class="download-stat-label">Popularidad de la comunidad</span>
+          <strong id="downloadTotal" class="download-stat-number">173</strong>
+          <span class="download-stat-caption">descargas del instalador de Eryon</span>
           <dl>
             <dt>Versión</dt><dd id="cardVersion">—</dd>
             <dt>Plataforma</dt><dd>Windows 10/11 · 64 bits</dd>
@@ -237,7 +330,10 @@
       const versionLabel=document.getElementById("versionLabel");
       const cardVersion=document.getElementById("cardVersion");
       const status=document.getElementById("statusMessage");
+      const downloadCount=document.getElementById("downloadCount");
+      const downloadTotal=document.getElementById("downloadTotal");
       const FALLBACK="1.0.5";
+      const FALLBACK_DOWNLOADS=173;
       async function load(){
         try{
           const r=await fetch(api,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
@@ -271,22 +367,19 @@
             for(const rel of releases) for(const a of (rel.assets||[])) if(/^Eryon-Launcher-.*-Setup\.exe$/i.test(a.name)) total+=(a.download_count||0);
             page++;
           }while(releases.length===100);
-          c.textContent=`Descargas: ${total.toLocaleString("es-CO")}`;
-        }catch(e){ c.textContent="Descargas: ver en GitHub"; }
+          const formatted=total.toLocaleString("es-CO");
+          c.innerHTML=`Descargas: <b>${formatted}</b>`;
+          if(downloadCount) downloadCount.textContent=formatted;
+          if(downloadTotal) downloadTotal.textContent=formatted;
+        }catch(e){
+          const formatted=FALLBACK_DOWNLOADS.toLocaleString("es-CO");
+          c.innerHTML=`Descargas: <b>${formatted}</b>`;
+          if(downloadCount) downloadCount.textContent=formatted;
+          if(downloadTotal) downloadTotal.textContent=formatted;
+        }
       }
       load(); downloads();
       const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:.12});
-      document.querySelectorAll(".gallery img").forEach(img=>{
-        img.style.cursor="zoom-in";
-        img.addEventListener("click",()=>{
-          const m=document.createElement("div");
-          m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:999;padding:20px";
-          const i=document.createElement("img");
-          i.src=img.src; i.alt=img.alt; i.style.cssText="max-width:95vw;max-height:95vh;border-radius:10px";
-          m.appendChild(i); document.body.appendChild(m);
-          m.addEventListener("click",()=>m.remove());
-        });
-      });
       document.querySelectorAll(".gallery img").forEach(img=>{
         img.style.cursor="zoom-in";
         img.addEventListener("click",()=>{
@@ -310,9 +403,16 @@
       const gal=document.querySelector(".gallery");
       const prev=document.getElementById("prevImg");
       const next=document.getElementById("nextImg");
-      function scrollByImg(dir){ if(!gal) return; const w=gal.clientWidth*0.85+14; gal.scrollBy({left:dir*w,behavior:"smooth"}); }
-      if(prev) prev.addEventListener("click",()=>scrollByImg(-1));
-      if(next) next.addEventListener("click",()=>scrollByImg(1));
+      const galleryImages=[...(gal?gal.querySelectorAll("img"):[])];
+      let activeImage=0;
+      function showImage(index){
+        if(!galleryImages.length) return;
+        activeImage=(index+galleryImages.length)%galleryImages.length;
+        galleryImages.forEach((img,i)=>img.classList.toggle("active",i===activeImage));
+      }
+      showImage(0);
+      if(prev) prev.addEventListener("click",()=>showImage(activeImage-1));
+      if(next) next.addEventListener("click",()=>showImage(activeImage+1));
       document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     })();
   </script>
