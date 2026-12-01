@@ -1,1290 +1,239 @@
-
 <!doctype html>
 <html lang="es">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="theme-color" content="#080b09">
+  <meta name="theme-color" content="#070b09">
   <meta name="color-scheme" content="dark">
-
   <title>Eryon Launcher — Tu Minecraft. Tu experiencia.</title>
-
-  <meta
-    name="description"
-    content="Descubre Eryon Launcher para Windows: una forma cómoda y moderna de iniciar Minecraft Java Edition, gestionar tus opciones de juego y preparar tu próxima aventura."
-  >
-
-  <meta name="robots" content="index, follow, max-image-preview:large">
-
-  <link rel="canonical" href="https://eryonlauncher.github.io/">
+  <meta name="description" content="Eryon Launcher para Windows: inicia Minecraft Java Edition, gestiona cuentas y versiones, configura Java y personaliza tu instalación.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-  <!-- Open Graph: vista previa al compartir la página -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Eryon Launcher">
-  <meta
-    property="og:title"
-    content="Eryon Launcher — Tu Minecraft. Tu experiencia."
-  >
-  <meta
-    property="og:description"
-    content="Descubre una forma cómoda y moderna de preparar tu próxima aventura en Minecraft con Eryon Launcher para Windows."
-  >
+  <meta property="og:title" content="Eryon Launcher — Tu Minecraft. Tu experiencia.">
+  <meta property="og:description" content="Launcher independiente para Minecraft Java Edition en Windows.">
   <meta property="og:url" content="https://eryonlauncher.github.io/">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary">
-  <meta
-    name="twitter:title"
-    content="Eryon Launcher — Tu Minecraft. Tu experiencia."
-  >
-  <meta
-    name="twitter:description"
-    content="Conoce Eryon Launcher para Windows y prepara tu próxima aventura en Minecraft."
-  >
-
+  <meta property="og:image" content="https://eryonlauncher.github.io/images/home-dashboard.png">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #080b09;
-      --panel: rgba(12, 17, 14, .82);
-      --text: #f4fff7;
-      --muted: #aab7ad;
-      --green: #63f59a;
-      --green-dark: #0b9b4e;
-      --border: rgba(225, 255, 233, .13);
-      --width: 1160px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 90px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-        BlinkMacSystemFont, "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; }
-
-    button, a { -webkit-tap-highlight-color: transparent; }
-
-    a:focus-visible, button:focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 4px;
-    }
-
-    .wrap {
-      width: min(var(--width), calc(100% - 48px));
-      margin-inline: auto;
-    }
-
-    /* Navegación */
-
-    .topbar {
-      position: absolute;
-      z-index: 10;
-      top: 0;
-      left: 0;
-      width: 100%;
-      border-bottom: 1px solid rgba(255,255,255,.09);
-      background: linear-gradient(
-        180deg, rgba(3, 7, 4, .75), transparent
-      );
-    }
-
-    .nav-inner {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: .18em;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      width: 42px;
-      height: 42px;
-      border: 1px solid rgba(173,255,197,.55);
-      border-radius: 12px;
-      background: linear-gradient(145deg, #68ffa0, #08733b);
-      box-shadow: 0 0 30px rgba(49, 238, 115, .25);
-      color: #06170b;
-      font-size: 26px;
-      font-weight: 1000;
-      letter-spacing: -.1em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      color: #d1dbd3;
-      font-size: 13px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      transition: color .2s;
-    }
-
-    .nav-links a:hover { color: var(--green); }
-
-    .nav-download {
-      padding: 11px 15px;
-      border: 1px solid rgba(125,255,163,.35);
-      border-radius: 10px;
-      background: rgba(36, 191, 87, .12);
-      color: #dffff0;
-    }
-
-    /* Hero cinematográfico */
-
-    .hero {
-      position: relative;
-      isolation: isolate;
-      min-height: 720px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      background: #101b13;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background-image:
-        url("https://www.minecraft.net/content/dam/minecraftnet/community/events/cy2025/sandstorm/Wallpapers_Carousel_MCM-Vista_1110x624.jpg");
-      background-position: center;
-      background-size: cover;
-      transform: scale(1.025);
-      animation: scenery 24s ease-in-out infinite alternate;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background:
-        linear-gradient(90deg,
-          rgba(3, 8, 5, .93) 0%,
-          rgba(3, 8, 5, .78) 43%,
-          rgba(3, 8, 5, .30) 100%),
-        linear-gradient(0deg,
-          var(--bg) 0%,
-          transparent 32%,
-          rgba(3, 8, 5, .18) 100%);
-    }
-
-    @keyframes scenery {
-      from { transform: scale(1.025); }
-      to { transform: scale(1.09); }
-    }
-
-    
-.hero-content {
-  width: min(1080px, calc(100% - 80px));
-  margin-inline: auto;
-  padding-top: 100px;
-  padding-bottom: 100px;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 48px;
-}
-
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 9px 12px;
-      border: 1px solid rgba(123,255,162,.30);
-      border-radius: 99px;
-      background: rgba(5, 23, 11, .54);
-      color: #c6ffd8;
-      font-size: 10px;
-      font-weight: 850;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      backdrop-filter: blur(12px);
-    }
-
-    .pulse {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 14px var(--green);
-    }
-
-    h1 {
-      max-width: 700px;
-      margin: 24px 0 20px;
-      font-size: clamp(48px, 6.2vw, 82px);
-      font-weight: 950;
-      line-height: .99;
-      letter-spacing: -.075em;
-    }
-
-    h1 span {
-      display: block;
-      color: var(--green);
-      text-shadow: 0 0 45px rgba(64, 242, 128, .18);
-    }
-
-    .hero-description {
-      max-width: 510px;
-      color: #d0d9d1;
-      font-size: 16px;
-      line-height: 1.85;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 29px;
-    }
-
-    .button {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 0 20px;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 850;
-      transition: transform .2s, filter .2s, background .2s;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.1);
-    }
-
-    .button svg {
-      width: 19px;
-      height: 19px;
-      flex: 0 0 auto;
-    }
-
-    .primary {
-      background: linear-gradient(120deg, #70ffa1, #18bd60 70%, #078743);
-      color: #04170a;
-      box-shadow: 0 12px 35px rgba(23, 196, 84, .27);
-    }
-
-    .secondary {
-      border-color: rgba(255,255,255,.2);
-      background: rgba(10, 17, 12, .45);
-      color: white;
-      backdrop-filter: blur(12px);
-    }
-
-    .download-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      margin-top: 18px;
-      color: #c3d0c5;
-      font-size: 11px;
-    }
-
-    .download-meta span {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .download-meta b {
-      color: #e6ffec;
-      font-weight: 750;
-    }
-
-    .status {
-      min-height: 20px;
-      margin-top: 11px;
-      color: #baffce;
-      font-size: 12px;
-    }
-
-    /* Tarjeta inspirada en el launcher */
-
-    .launcher-wrap {
-      display: flex;
-      justify-content: center;
-      perspective: 1000px;
-    }
-
-    .launcher-card {
-      width: min(100%, 365px);
-      overflow: hidden;
-      border: 1px solid rgba(206,255,220,.23);
-      border-radius: 19px;
-      background: rgba(9, 15, 11, .78);
-      box-shadow:
-        0 35px 90px rgba(0,0,0,.45),
-        0 0 60px rgba(49,238,115,.10);
-      backdrop-filter: blur(20px);
-      transform: rotateY(-5deg) rotateX(2deg);
-    }
-
-    .card-bar {
-      height: 43px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 0 15px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(255,255,255,.035);
-    }
-
-    .window-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #627468;
-    }
-
-    .window-label {
-      margin-left: auto;
-      color: #a0b1a4;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: .16em;
-    }
-
-    .card-body { padding: 23px; }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .card-logo {
-      width: 54px;
-      height: 54px;
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
-      border: 1px solid rgba(189,255,207,.5);
-      border-radius: 15px;
-      background: linear-gradient(145deg, #70ffa1, #08783e);
-      color: #071a0b;
-      font-size: 34px;
-      font-weight: 1000;
-    }
-
-    .card-title {
-      margin: 0 0 5px;
-      font-size: 17px;
-      font-weight: 850;
-    }
-
-    .card-subtitle {
-      color: #a5b4a8;
-      font-size: 11px;
-    }
-
-    .card-world {
-      position: relative;
-      min-height: 150px;
-      margin: 23px 0 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 12px;
-      background:
-        linear-gradient(0deg, rgba(4,12,7,.58), transparent 70%),
-        url("https://www.minecraft.net/content/dam/minecraftnet/community/events/cy2025/sandstorm/Wallpapers_Carousel_MCM-Bees_1110x624.jpg")
-        center / cover;
-    }
-
-    .world-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      padding: 7px 10px;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 8px;
-      background: rgba(4,10,6,.66);
-      color: #edfff1;
-      font-size: 10px;
-      backdrop-filter: blur(10px);
-    }
-
-    .card-version-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: #a9b9ad;
-      font-size: 10px;
-    }
-
-    .version-value { color: #c9ffd7; }
-
-    .card-line {
-      height: 5px;
-      margin-top: 12px;
-      overflow: hidden;
-      border-radius: 99px;
-      background: rgba(255,255,255,.10);
-    }
-
-    .card-line::after {
-      content: "";
-      display: block;
-      width: 100%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #14964c, #77ffa2);
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 18px;
-      color: #819187;
-      font-size: 9px;
-      letter-spacing: .08em;
-    }
-
-    /* Barra de datos */
-
-    .trust-strip {
-      position: relative;
-      z-index: 1;
-      margin-top: -1px;
-      border-top: 1px solid rgba(255,255,255,.06);
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      background: #0c110d;
-    }
-
-    .trust-inner {
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-      padding-block: 17px;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #b3c0b6;
-      font-size: 11px;
-    }
-
-    .trust-icon {
-      display: grid;
-      place-items: center;
-      width: 33px;
-      height: 33px;
-      border: 1px solid rgba(106,245,151,.17);
-      border-radius: 10px;
-      background: rgba(48,199,91,.09);
-      color: var(--green);
-      font-weight: 900;
-    }
-
-    .trust-item strong {
-      display: block;
-      margin-bottom: 3px;
-      color: #f0fff3;
-      font-size: 12px;
-    }
-
-    /* Funciones */
-
-    .section { padding: 100px 0; }
-
-    .section-heading {
-      max-width: 640px;
-      margin: 0 auto 38px;
-      text-align: center;
-    }
-
-    .section-tag {
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      margin: 12px 0;
-      font-size: clamp(30px, 4vw, 46px);
-      line-height: 1.1;
-      letter-spacing: -.055em;
-    }
-
-    .section-heading p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .feature {
-      min-height: 210px;
-      padding: 25px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background:
-        linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-      transition: transform .2s, border-color .2s, background .2s;
-    }
-
-    .feature:hover {
-      transform: translateY(-4px);
-      border-color: rgba(99,245,154,.35);
-      background: linear-gradient(145deg, rgba(32,115,57,.17), rgba(255,255,255,.015));
-    }
-
-    .feature-icon {
-      display: grid;
-      place-items: center;
-      width: 43px;
-      height: 43px;
-      margin-bottom: 20px;
-      border: 1px solid rgba(99,245,154,.20);
-      border-radius: 13px;
-      background: rgba(44,199,94,.11);
-      color: var(--green);
-    }
-
-    .feature-icon svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    .feature h3 {
-      margin: 0 0 10px;
-      font-size: 15px;
-    }
-
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    /* Sección visual */
-
-    .world-section {
-      position: relative;
-      isolation: isolate;
-      min-height: 360px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: #102016;
-    }
-
-    .world-section::before {
-      content: "";
-      position: absolute;
-      z-index: -2;
-      inset: 0;
-      background:
-        url("https://www.minecraft.net/content/dam/minecraftnet/community/events/cy2025/sandstorm/Wallpapers_Carousel_MCM-Portal_1110x624.jpg")
-        center 52% / cover;
-    }
-
-    .world-section::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(4,10,6,.94), rgba(4,10,6,.64)),
-        linear-gradient(0deg, rgba(4,10,6,.42), transparent);
-    }
-
-    .world-content {
-      padding-block: 70px;
-      max-width: 680px;
-    }
-
-    .world-content p {
-      max-width: 570px;
-      color: #d0dcd2;
-      font-size: 14px;
-      line-height: 1.9;
-    }
-
-    /* CTA */
-
-    .cta {
-      margin-block: 80px;
-      padding: 37px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      border: 1px solid rgba(99,245,154,.22);
-      border-radius: 20px;
-      background:
-        radial-gradient(ellipse at 0% 0%, rgba(28,174,78,.16), transparent 60%),
-        #0d130f;
-    }
-
-    .cta h2 {
-      margin: 0 0 10px;
-      font-size: clamp(25px, 3vw, 34px);
-    }
-
-    .cta p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-    }
-
-    /* Footer */
-
-    footer {
-      border-top: 1px solid rgba(255,255,255,.08);
-      background: #070a08;
-      padding: 29px 0 34px;
-    }
-
-    .footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-brand {
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: .15em;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      color: #aab7ad;
-      font-size: 11px;
-    }
-
-    .footer-links a {
-      text-decoration: none;
-    }
-
-    .footer-links a:hover { color: var(--green); }
-
-    .disclaimer {
-      max-width: 850px;
-      margin: 17px 0 0;
-      color: #78857b;
-      font-size: 10px;
-      line-height: 1.8;
-    }
-
-    @media (max-width: 900px) {
-      .hero { min-height: auto; }
-      .hero-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        padding-top: 155px;
-        width: calc(100% - 36px);
-        padding-bottom: 65px;
-      }
-      .hero-copy { text-align: center; }
-      .hero-description { margin-inline: auto; }
-      .actions, .download-meta { justify-content: center; }
-      .launcher-card { transform: none; }
-      .features { grid-template-columns: 1fr; }
-      .feature { min-height: auto; }
-      .cta { align-items: flex-start; flex-direction: column; }
-      .cta .button { width: 100%; }
-      .trust-inner { justify-content: center; }
-    }
-
-    @media (max-width: 560px) {
-      .wrap { width: calc(100% - 30px); }
-      .nav-inner { min-height: 72px; }
-      .brand { gap: 9px; font-size: 12px; }
-      .brand-mark { width: 37px; height: 37px; font-size: 23px; }
-      .nav-links { gap: 13px; font-size: 11px; }
-      .nav-links a:first-child { display: none; }
-      .nav-download { padding: 10px; }
-      .hero-content { padding-top: 130px; }
-      h1 { font-size: clamp(43px, 13vw, 62px); }
-      .hero-description { font-size: 14px; }
-      .actions { flex-direction: column; }
-      .actions .button { width: 100%; }
-      .launcher-card { width: 100%; }
-      .card-body { padding: 18px; }
-      .trust-inner { justify-content: flex-start; }
-      .section { padding: 70px 0; }
-      .cta { padding: 25px; margin-block: 55px; }
-      .footer-row { align-items: flex-start; flex-direction: column; }
-      .world-content { padding-block: 55px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
+    :root{--bg:#070b09;--panel:#0d1310;--text:#eef6f0;--muted:#9aa89e;--accent:#5ce08a;--accent2:#1fa35a;--border:#1f2a22;--max:1180px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:72px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(var(--max),calc(100%-40px));margin-inline:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(7,11,9,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em;font-size:13px}
+    .brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--accent2);color:#04110a;font-weight:900}
+    .nav-links{display:flex;gap:20px;font-size:13px;color:var(--muted)}
+    .nav-links a:hover{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid var(--border);transition:transform .15s,background .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--accent2);color:#04110a;border-color:var(--accent2)}
+    .btn-secondary{background:transparent;color:var(--text)}
+    .hero{padding:80px 0 60px;border-bottom:1px solid var(--border)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+    h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-.03em}
+    .hero p{color:var(--muted);max-width:520px;margin:0 0 24px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .meta{display:flex;gap:18px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+    .meta b{color:var(--text)}
+    .screenshot{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--panel)}
+    .screenshot img{width:100%;display:block}
+    section{padding:72px 0}
+    h2{font-size:clamp(24px,3vw,34px);margin:0 0 12px;letter-spacing:-.02em}
+    .section-lead{color:var(--muted);max-width:640px;margin:0 0 32px}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feature{border:1px solid var(--border);border-radius:10px;padding:20px;background:var(--panel)}
+    .feature h3{margin:0 0 6px;font-size:15px}
+    .feature p{margin:0;color:var(--muted);font-size:13px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .gallery img{width:100%;border-radius:8px;border:1px solid var(--border);display:block}
+    .downloads{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+    .info-box{border:1px solid var(--border);border-radius:10px;padding:20px;background:var(--panel)}
+    .info-box dt{color:var(--muted);font-size:12px}
+    .info-box dd{margin:0 0 12px;font-weight:600}
+    .faq{display:grid;gap:12px}
+    .faq-item{border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--panel)}
+    .faq-item h3{margin:0 0 6px;font-size:15px}
+    .faq-item p{margin:0;color:var(--muted);font-size:13px}
+    footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-size:13px}
+    .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.hero-grid,.features,.gallery,.downloads{grid-template-columns:1fr}.nav-links{display:none}}
   </style>
 </head>
-
 <body>
-  <header class="topbar">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#inicio" aria-label="Eryon Launcher, inicio">
-        <span class="brand-mark">E</span>
-        <span>ERYON</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#funciones">Funciones</a>
-        <a href="#acerca">Acerca de</a>
-        <a class="nav-download"
-           href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest"
-           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio"><span class="brand-mark">E</span><span>ERYON</span></a>
+      <nav class="nav-links" aria-label="Navegación">
+        <a href="#caracteristicas">Características</a>
+        <a href="#interfaz">Interfaz</a>
+        <a href="#descargas">Descargas</a>
+        <a href="#faq">FAQ</a>
       </nav>
+      <a class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar</a>
     </div>
   </header>
 
   <main id="inicio">
     <section class="hero">
-      <div class="wrap hero-content">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="pulse"></span>
-            Tu próxima aventura comienza aquí
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <h1>Tu Minecraft.<br>Tu experiencia.</h1>
+          <p>Eryon Launcher reúne inicio de sesión, versiones, configuración y Java en una interfaz clara para Windows.</p>
+          <div class="hero-actions">
+            <a id="downloadButton" class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar para Windows</a>
+            <a class="btn btn-secondary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest" target="_blank" rel="noopener">Ver en GitHub</a>
           </div>
-
-          <h1>
-            Tu Minecraft.
-            <span>Tu experiencia.</span>
-          </h1>
-
-          <p class="hero-description">
-            Descubre una forma más cómoda de entrar a tus mundos.
-            Eryon reúne tus opciones de juego en una interfaz moderna,
-            sencilla y diseñada para ti.
-          </p>
-
-          <div class="actions">
-            <a id="downloadButton" class="button primary"
-               href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest"
-               aria-label="Descargar la última versión de Eryon Launcher">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                   stroke-width="1.8" stroke-linecap="round"
-                   stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <path d="m7 10 5 5 5-5M12 15V3"/>
-              </svg>
-              <span id="downloadLabel">Descargar para Windows</span>
-            </a>
-
-            <a class="button secondary"
-               href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest"
-               target="_blank" rel="noopener noreferrer">
-              Ver versiones ↗
-            </a>
+          <div class="meta">
+            <span>Versión: <b id="versionLabel">Consultando…</b></span>
+            <span>Plataforma: <b>Windows 10/11 · 64 bits</b></span>
+            <span id="totalDownloads">Descargas: consultando…</span>
           </div>
-
-          <div class="download-meta">
-            <span>● <b id="versionLabel">Consultando versión…</b></span>
-            <span>▣ Windows 10/11 · 64 bits</span>
-          </div>
-
-          <div class="download-meta" id="downloadsContainer">
-  <span>
-    <svg viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round"
-         width="16" height="16" aria-hidden="true">
-      <path d="M12 3v12"/>
-      <path d="m7 10 5 5 5-5"/>
-      <path d="M5 19h14"/>
-    </svg>
-    <b id="totalDownloads">Consultando descargas…</b>
-  </span>
-</div>
-
-          <div id="statusMessage" class="status"
-               role="status" aria-live="polite"></div>
+          <div id="statusMessage" style="margin-top:8px;color:var(--accent);font-size:13px"></div>
         </div>
-
-        <div class="launcher-wrap" aria-label="Vista previa de Eryon Launcher">
-          <div class="launcher-card">
-            <div class="card-bar">
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-dot"></span>
-              <span class="window-label">ERYON LAUNCHER</span>
-            </div>
-
-            <div class="card-body">
-              <div class="card-top">
-                <div class="card-logo">E</div>
-                <div>
-                  <div class="card-title">Bienvenido a Eryon</div>
-                  <div class="card-subtitle">Tu Minecraft. Tu experiencia.</div>
-                </div>
-              </div>
-
-              <div class="card-world" role="img"
-                   aria-label="Paisaje de Minecraft">
-                <span class="world-badge">✦ Tu próxima aventura</span>
-              </div>
-
-              <div class="card-version-row">
-                <span>Última versión disponible</span>
-                <span class="version-value" id="cardVersion">—</span>
-              </div>
-
-              <div class="card-line"></div>
-
-              <div class="card-footer">
-                <span>LISTO PARA JUGAR</span>
-                <span>ERYON / WINDOWS</span>
-              </div>
-            </div>
-          </div>
+        <div class="screenshot reveal">
+          <img src="images/home-dashboard.png" alt="Panel principal de Eryon Launcher">
         </div>
       </div>
     </section>
 
-    <section class="trust-strip" aria-label="Información del launcher">
-      <div class="wrap trust-inner">
-        <div class="trust-item">
-          <span class="trust-icon">↓</span>
-          <span><strong>Descarga directa</strong>Desde GitHub Releases</span>
+    <section id="caracteristicas">
+      <div class="wrap">
+        <h2>Características reales</h2>
+        <p class="section-lead">Funciones incluidas en el proyecto, sin exageraciones.</p>
+        <div class="features">
+          <div class="feature"><h3>Inicio de sesión Microsoft</h3><p>Conecta tu cuenta compatible con Minecraft Java Edition.</p></div>
+          <div class="feature"><h3>Modo no premium</h3><p>Acceso con nombre de usuario cuando aplica.</p></div>
+          <div class="feature"><h3>Gestión de cuentas</h3><p>Guarda y administra perfiles.</p></div>
+          <div class="feature"><h3>Selección de versiones</h3><p>Consulta versiones estables oficiales.</p></div>
+          <div class="feature"><h3>Gestión de Java</h3><p>Comprueba y prepara Java automáticamente en Windows.</p></div>
+          <div class="feature"><h3>Configuración personalizada</h3><p>RAM, resolución, pantalla completa y más.</p></div>
+          <div class="feature"><h3>Discord Rich Presence</h3><p>Muestra tu actividad cuando está disponible.</p></div>
+          <div class="feature"><h3>Registros y diagnósticos</h3><p>Información útil para identificar problemas.</p></div>
         </div>
-        <div class="trust-item">
-          <span class="trust-icon">E</span>
-          <span><strong>Diseño moderno</strong>Interfaz oscura y esmeralda</span>
+      </div>
+    </section>
+
+    <section id="interfaz">
+      <div class="wrap">
+        <h2>Interfaz real</h2>
+        <p class="section-lead">Capturas del programa, sin maquetas.</p>
+        <div class="gallery">
+          <img src="images/home-dashboard.png" alt="Panel principal">
+          <img src="images/login-screen.png" alt="Inicio de sesión">
+          <img src="images/account-manager.png" alt="Gestión de cuentas">
+          <img src="images/version-selector.png" alt="Selector de versiones">
+          <img src="images/game-config.png" alt="Configuración">
+          <img src="images/java-settings.png" alt="Java">
+          <img src="images/discord-rp.png" alt="Discord Rich Presence">
+          <img src="images/logs-diagnostics.png" alt="Registros">
+          <img src="images/about-modal.png" alt="Acerca de">
         </div>
-        <div class="trust-item">
-          <span class="trust-icon">✓</span>
-          <span><strong>Proyecto independiente</strong>Desarrollado para jugadores</span>
+      </div>
+    </section>
+
+    <section id="descargas">
+      <div class="wrap downloads">
+        <div>
+          <h2>Descargas</h2>
+          <p class="section-lead">Última versión disponible en GitHub Releases.</p>
+          <a id="bottomDownload" class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar Eryon</a>
+        </div>
+        <div class="info-box">
+          <dl>
+            <dt>Versión</dt><dd id="cardVersion">—</dd>
+            <dt>Plataforma</dt><dd>Windows 10/11 · 64 bits</dd>
+            <dt>Fuente</dt><dd>GitHub Releases</dd>
+            <dt>Instalador</dt><dd>Eryon-Launcher-*-Setup.exe</dd>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section id="funciones" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Hecho para tu aventura</div>
-        <h2>Todo comienza con Eryon.</h2>
-        <p>
-          Accede a las herramientas principales del launcher desde una
-          experiencia visual clara y sencilla.
-        </p>
+    <section id="faq">
+      <div class="wrap">
+        <h2>Preguntas frecuentes</h2>
+        <p class="section-lead">Dudas habituales sobre instalación y uso.</p>
+        <div class="faq">
+          <div class="faq-item"><h3>¿El launcher no inicia Minecraft?</h3><p>Comprueba tu conexión, tu cuenta y la compatibilidad de la versión con Java.</p></div>
+          <div class="faq-item"><h3>¿No se conecta Discord?</h3><p>Abre Discord de escritorio, reinicia Eryon y revisa la configuración de actividad.</p></div>
+          <div class="faq-item"><h3>¿Minecraft se cierra?</h3><p>Revisa los registros, la memoria disponible y la compatibilidad de mods.</p></div>
+          <div class="faq-item"><h3>¿Es oficial de Mojang?</h3><p>No. Eryon es un proyecto independiente.</p></div>
+        </div>
       </div>
-
-      <div class="features">
-        <article class="feature">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round"
-                 stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3 4 7v5c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V7z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-          <h3>Inicio de sesión Microsoft</h3>
-          <p>
-            Conecta tu cuenta y utiliza tu perfil compatible con
-            Minecraft Java Edition.
-          </p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round"
-                 stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 19V5M4 19h16"/>
-              <path d="m7 15 4-5 3 2 5-7"/>
-            </svg>
-          </div>
-          <h3>Configuración personalizada</h3>
-          <p>
-            Ajusta las opciones disponibles para adaptar tu instalación
-            y tu forma de jugar.
-          </p>
-        </article>
-
-        <article class="feature">
-          <div class="feature-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="1.8" stroke-linecap="round"
-                 stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
-              <circle cx="12" cy="12" r="6"/>
-              <path d="m10 12 1.5 1.5L14.5 10"/>
-            </svg>
-          </div>
-          <h3>Versiones y novedades</h3>
-          <p>
-            Consulta las publicaciones y descarga la última versión
-            disponible de Eryon.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section id="acerca" class="world-section">
-      <div class="wrap world-content">
-        <div class="section-tag">Tu mundo te espera</div>
-        <h2>Menos complicaciones.<br>Más aventura.</h2>
-        <p>
-          Desde tu primera conexión hasta la configuración de tu partida,
-          Eryon está pensado para reunir lo esencial en un solo lugar.
-          Prepárate, entra a tu mundo y juega a tu manera.
-        </p>
-        <a class="button primary" href="#descargar">
-          Quiero probar Eryon
-        </a>
-      </div>
-    </section>
-
-    <section id="compatibilidad" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Compatibilidad</div>
-        <h2>Requisitos para jugar.</h2>
-        <p>Windows compatible, conexion a Internet, cuenta Microsoft con acceso a Minecraft Java Edition y espacio libre en disco.</p>
-      </div>
-    </section>
-
-    <section id="faq" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Preguntas frecuentes</div>
-        <h2>Resolvemos tus dudas.</h2>
-      </div>
-      <div class="features">
-        <article class="feature">
-          <h3>El launcher no inicia Minecraft?</h3>
-          <p>Comprueba tu conexion, tu cuenta y la compatibilidad de la version con Java.</p>
-        </article>
-        <article class="feature">
-          <h3>No se conecta Discord?</h3>
-          <p>Abre Discord de escritorio, reinicia Eryon y revisa la configuracion de actividad.</p>
-        </article>
-        <article class="feature">
-          <h3>Minecraft se cierra?</h3>
-          <p>Revisa los registros, la memoria disponible y la compatibilidad de mods.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="compatibilidad" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Compatibilidad</div>
-        <h2>Requisitos para jugar.</h2>
-        <p>Windows compatible, conexion a Internet, cuenta Microsoft con acceso a Minecraft Java Edition y espacio libre en disco.</p>
-      </div>
-    </section>
-
-    <section id="faq" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Preguntas frecuentes</div>
-        <h2>Resolvemos tus dudas.</h2>
-      </div>
-      <div class="features">
-        <article class="feature">
-          <h3>El launcher no inicia Minecraft?</h3>
-          <p>Comprueba tu conexion, tu cuenta y la compatibilidad de la version con Java.</p>
-        </article>
-        <article class="feature">
-          <h3>No se conecta Discord?</h3>
-          <p>Abre Discord de escritorio, reinicia Eryon y revisa la configuracion de actividad.</p>
-        </article>
-        <article class="feature">
-          <h3>Minecraft se cierra?</h3>
-          <p>Revisa los registros, la memoria disponible y la compatibilidad de mods.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="capturas" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Capturas reales</div>
-        <h2>Asi se ve Eryon.</h2>
-        <p>Interfaz real del launcher, sin maquetas.</p>
-      </div>
-      <div class="features">
-        <article class="feature"><img src="images/home-dashboard.png" alt="Panel principal" style="width:100%;border-radius:8px"><p>Panel principal</p></article>
-        <article class="feature"><img src="images/login-screen.png" alt="Inicio de sesion" style="width:100%;border-radius:8px"><p>Inicio de sesion</p></article>
-        <article class="feature"><img src="images/account-manager.png" alt="Gestion de cuentas" style="width:100%;border-radius:8px"><p>Gestion de cuentas</p></article>
-        <article class="feature"><img src="images/version-selector.png" alt="Selector de versiones" style="width:100%;border-radius:8px"><p>Selector de versiones</p></article>
-        <article class="feature"><img src="images/game-config.png" alt="Configuracion" style="width:100%;border-radius:8px"><p>Configuracion</p></article>
-        <article class="feature"><img src="images/java-settings.png" alt="Java" style="width:100%;border-radius:8px"><p>Java</p></article>
-      </div>
-    </section>
-
-    <section id="capturas" class="wrap section">
-      <div class="section-heading">
-        <div class="section-tag">Capturas reales</div>
-        <h2>Asi se ve Eryon.</h2>
-        <p>Interfaz real del launcher, sin maquetas.</p>
-      </div>
-      <div class="features">
-        <article class="feature"><img src="images/home-dashboard.png" alt="Panel principal" style="width:100%;border-radius:8px"><p>Panel principal</p></article>
-        <article class="feature"><img src="images/login-screen.png" alt="Inicio de sesion" style="width:100%;border-radius:8px"><p>Inicio de sesion</p></article>
-        <article class="feature"><img src="images/account-manager.png" alt="Gestion de cuentas" style="width:100%;border-radius:8px"><p>Gestion de cuentas</p></article>
-        <article class="feature"><img src="images/version-selector.png" alt="Selector de versiones" style="width:100%;border-radius:8px"><p>Selector de versiones</p></article>
-        <article class="feature"><img src="images/game-config.png" alt="Configuracion" style="width:100%;border-radius:8px"><p>Configuracion</p></article>
-        <article class="feature"><img src="images/java-settings.png" alt="Java" style="width:100%;border-radius:8px"><p>Java</p></article>
-      </div>
-    </section>
-
-    <section id="descargar" class="wrap cta">
-      <div>
-        <div class="section-tag">Empieza hoy</div>
-        <h2>Tu próxima aventura comienza aquí.</h2>
-        <p>
-          Descarga Eryon Launcher para Windows y consulta las novedades
-          de la última publicación.
-        </p>
-      </div>
-
-      <a id="bottomDownload" class="button primary"
-         href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest"
-         aria-label="Descargar Eryon Launcher">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="1.8" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <path d="m7 10 5 5 5-5M12 15V3"/>
-        </svg>
-        Descargar Eryon
-      </a>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
-      <div class="footer-row">
-        <div class="footer-brand">ERYON LAUNCHER</div>
-        <div class="footer-links">
-          <a href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest"
-             target="_blank" rel="noopener noreferrer">Versiones</a>
-          <a href="https://github.com/EricCGO/eryon-launcher-releases/issues"
-             target="_blank" rel="noopener noreferrer">Reportar un problema</a>
-        </div>
+    <div class="wrap footer-row">
+      <div>ERYON LAUNCHER</div>
+      <div>
+        <a href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Versiones</a> ·
+        <a href="https://github.com/EricCGO/eryon-launcher-releases/issues">Reportar problema</a> ·
+        <a href="https://github.com/EricCGO">EricCGO</a>
       </div>
-
-      <p class="disclaimer">
-        Eryon Launcher es un proyecto independiente y no está afiliado,
-        asociado ni respaldado por Mojang Studios o Microsoft. Minecraft
-        es una marca de sus respectivos propietarios. Para jugar a
-        Minecraft Java Edition necesitas una cuenta con acceso al juego o entrando en modo no premium.
-      </p>
-
-      <p class="disclaimer">
-        Desarrollado por <a href="https://github.com/EricCGO" target="_blank" rel="noopener noreferrer">EricCGO</a>
-      </p>
+    </div>
+    <div class="wrap" style="margin-top:12px;color:var(--muted);font-size:12px">
+      Proyecto independiente, no afiliado a Mojang Studios ni Microsoft. Minecraft es marca de sus propietarios.
     </div>
   </footer>
 
   <script>
     (() => {
-      const api =
-        "https://api.github.com/repos/EricCGO/eryon-launcher-releases/releases/latest";
-
-      const releasesPage =
-        "https://github.com/EricCGO/eryon-launcher-releases/releases/latest";
-
-      const button = document.getElementById("downloadButton");
-      const bottomButton = document.getElementById("bottomDownload");
-      const versionLabel = document.getElementById("versionLabel");
-      const cardVersion = document.getElementById("cardVersion");
-      const status = document.getElementById("statusMessage");
-      const label = document.getElementById("downloadLabel");
-      const FALLBACK_VERSION = "1.0.5";
-      const FALLBACK_VERSION = "1.0.5";
-
-      function useFallback(message) {
-        button.href = releasesPage;
-        bottomButton.href = releasesPage;
-        button.target = "_blank";
-        bottomButton.target = "_blank";
-        button.removeAttribute("download");
-        bottomButton.removeAttribute("download");
-
-        versionLabel.textContent = `Ultima version: ${FALLBACK_VERSION}`;
-        cardVersion.textContent = FALLBACK_VERSION;
-        status.textContent = message ||
-          "Abre GitHub para ver las descargas disponibles.";
-      }
-
-      async function loadLatestRelease() {
-        try {
-          const response = await fetch(api, {
-            headers: { Accept: "application/vnd.github+json" },
-            cache: "no-store"
-          });
-
-          if (!response.ok) {
-            throw new Error(`GitHub respondió ${response.status}`);
-          }
-
-          const release = await response.json();
-          const assets = Array.isArray(release.assets) ? release.assets : [];
-
-          const installer = assets.find(asset =>
-            /^Eryon-Launcher-.*-Setup\.exe$/i.test(asset.name)
-          );
-
-          const version = String(
-            release.tag_name || release.name || ""
-          ).replace(/^v/i, "");
-
-          if (!installer || !installer.browser_download_url) {
-            throw new Error(
-              "No se encontró el instalador en la última publicación."
-            );
-          }
-
-          button.href = installer.browser_download_url;
-          bottomButton.href = installer.browser_download_url;
-
-          button.removeAttribute("target");
-          bottomButton.removeAttribute("target");
-
-          label.textContent = "Descargar para Windows";
-          versionLabel.textContent =
-            `Versión ${version || "disponible"} · Instalador oficial`;
-
-          cardVersion.textContent = version || "latest";
-          status.textContent = "Última versión lista para descargar.";
-
-          button.setAttribute("download", installer.name);
-          bottomButton.setAttribute("download", installer.name);
-        } catch (error) {
-          console.warn(
-            "No se pudo consultar la última versión de Eryon:",
-            error
-          );
-
-          useFallback(
-            "No pudimos consultar la versión automáticamente. Puedes ver las descargas en GitHub."
-          );
+      const api="https://api.github.com/repos/EricCGO/eryon-launcher-releases/releases/latest";
+      const releases="https://github.com/EricCGO/eryon-launcher-releases/releases/latest";
+      const button=document.getElementById("downloadButton");
+      const bottom=document.getElementById("bottomDownload");
+      const versionLabel=document.getElementById("versionLabel");
+      const cardVersion=document.getElementById("cardVersion");
+      const status=document.getElementById("statusMessage");
+      const FALLBACK="1.0.5";
+      async function load(){
+        try{
+          const r=await fetch(api,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+          if(!r.ok) throw new Error(r.status);
+          const rel=await r.json();
+          const assets=Array.isArray(rel.assets)?rel.assets:[];
+          const inst=assets.find(a=>/^Eryon-Launcher-.*-Setup\.exe$/i.test(a.name));
+          const ver=String(rel.tag_name||rel.name||"").replace(/^v/i,"");
+          if(!inst||!inst.browser_download_url) throw new Error("no installer");
+          button.href=inst.browser_download_url; bottom.href=inst.browser_download_url;
+          button.removeAttribute("target"); bottom.removeAttribute("target");
+          versionLabel.textContent=`Versión ${ver||FALLBACK}`;
+          cardVersion.textContent=ver||FALLBACK;
+          status.textContent="Última versión lista para descargar.";
+        }catch(e){
+          button.href=releases; bottom.href=releases;
+          button.target="_blank"; bottom.target="_blank";
+          versionLabel.textContent=`Última versión: ${FALLBACK}`;
+          cardVersion.textContent=FALLBACK;
+          status.textContent="Abre GitHub para ver las descargas.";
         }
       }
-
-            async function loadTotalDownloads() {
-        const counter = document.getElementById("totalDownloads");
-
-        try {
-          let total = 0;
-          let page = 1;
-          let releases = [];
-
-          do {
-            const response = await fetch(
-              `https://api.github.com/repos/EricCGO/eryon-launcher-releases/releases?per_page=100&page=${page}`,
-              {
-                headers: {
-                  Accept: "application/vnd.github+json"
-                },
-                cache: "no-store"
-              }
-            );
-
-            if (!response.ok) {
-              throw new Error(`GitHub respondió ${response.status}`);
-            }
-
-            releases = await response.json();
-
-            for (const release of releases) {
-              for (const asset of release.assets || []) {
-                if (/^Eryon-Launcher-.*-Setup\.exe$/i.test(asset.name)) {
-                  total += asset.download_count || 0;
-                }
-              }
-            }
-
+      async function downloads(){
+        const c=document.getElementById("totalDownloads");
+        try{
+          let total=0,page=1,releases=[];
+          do{
+            const r=await fetch(`https://api.github.com/repos/EricCGO/eryon-launcher-releases/releases?per_page=100&page=${page}`,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+            if(!r.ok) throw new Error(r.status);
+            releases=await r.json();
+            for(const rel of releases) for(const a of (rel.assets||[])) if(/^Eryon-Launcher-.*-Setup\.exe$/i.test(a.name)) total+=(a.download_count||0);
             page++;
-          } while (releases.length === 100);
-
-          counter.textContent =
-            `${total.toLocaleString("es-CO")} descargas totales`;
-
-        } catch (error) {
-          console.error(
-            "No se pudo consultar el total de descargas:",
-            error
-          );
-
-          counter.textContent = "Ver descargas en GitHub";
-
-          counter.parentElement.title =
-            "No se pudo consultar el contador en este momento.";
-
-          counter.parentElement.style.cursor = "pointer";
-          counter.parentElement.addEventListener("click", () => {
-            window.open(
-              "https://github.com/EricCGO/eryon-launcher-releases/releases",
-              "_blank",
-              "noopener,noreferrer"
-            );
-          });
-        }
+          }while(releases.length===100);
+          c.textContent=`Descargas: ${total.toLocaleString("es-CO")}`;
+        }catch(e){ c.textContent="Descargas: ver en GitHub"; }
       }
-
-      useFallback("Consultando la última versión…");
-      loadLatestRelease();
-      loadTotalDownloads();
+      load(); downloads();
+      // reveal
+      const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:.12});
+      document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     })();
   </script>
 </body>
