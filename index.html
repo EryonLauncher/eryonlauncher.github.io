@@ -83,6 +83,8 @@
         <a href="#caracteristicas">Características</a>
         <a href="#interfaz">Interfaz</a>
         <a href="#descargas">Descargas</a>
+        <a href="#compatibilidad">Compatibilidad</a>
+        <a href="#compatibilidad">Compatibilidad</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar</a>
@@ -178,6 +180,20 @@
       </div>
     </section>
 
+    <section id="compatibilidad">
+      <div class="wrap">
+        <h2>Compatibilidad</h2>
+        <p class="section-lead">Windows 10/11 de 64 bits. Conexión a Internet para iniciar sesión y descargar archivos. Cuenta Microsoft con acceso a Minecraft Java Edition.</p>
+      </div>
+    </section>
+
+    <section id="compatibilidad">
+      <div class="wrap">
+        <h2>Compatibilidad</h2>
+        <p class="section-lead">Windows 10/11 de 64 bits. Conexión a Internet para iniciar sesión y descargar archivos. Cuenta Microsoft con acceso a Minecraft Java Edition.</p>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="wrap">
         <h2>Preguntas frecuentes</h2>
@@ -254,6 +270,28 @@
       }
       load(); downloads();
       const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:.12});
+      document.querySelectorAll(".gallery img").forEach(img=>{
+        img.style.cursor="zoom-in";
+        img.addEventListener("click",()=>{
+          const m=document.createElement("div");
+          m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:999;padding:20px";
+          const i=document.createElement("img");
+          i.src=img.src; i.alt=img.alt; i.style.cssText="max-width:95vw;max-height:95vh;border-radius:10px";
+          m.appendChild(i); document.body.appendChild(m);
+          m.addEventListener("click",()=>m.remove());
+        });
+      });
+      document.querySelectorAll(".gallery img").forEach(img=>{
+        img.style.cursor="zoom-in";
+        img.addEventListener("click",()=>{
+          const m=document.createElement("div");
+          m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);display:grid;place-items:center;z-index:999;padding:20px";
+          const i=document.createElement("img");
+          i.src=img.src; i.alt=img.alt; i.style.cssText="max-width:95vw;max-height:95vh;border-radius:10px";
+          m.appendChild(i); document.body.appendChild(m);
+          m.addEventListener("click",()=>m.remove());
+        });
+      });
       document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     })();
   </script>
