@@ -84,7 +84,9 @@
         <a href="#interfaz">Interfaz</a>
         <a href="#descargas">Descargas</a>
         <a href="#compatibilidad">Compatibilidad</a>
+        <a href="#novedades">Novedades</a>
         <a href="#compatibilidad">Compatibilidad</a>
+        <a href="#novedades">Novedades</a>
         <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn-primary" href="https://github.com/EricCGO/eryon-launcher-releases/releases/latest">Descargar</a>
@@ -194,6 +196,14 @@
       </div>
     </section>
 
+    <section id="novedades">
+      <div class="wrap">
+        <h2>Novedades</h2>
+        <p class="section-lead">Cambios de la última versión publicada.</p>
+        <div id="releaseNotes" class="info-box">Cargando notas de la versión…</div>
+      </div>
+    </section>
+
     <section id="faq">
       <div class="wrap">
         <h2>Preguntas frecuentes</h2>
@@ -292,6 +302,15 @@
           m.addEventListener("click",()=>m.remove());
         });
       });
+      (async()=>{
+        const el=document.getElementById("releaseNotes");
+        try{
+          const r=await fetch(api,{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+          if(!r.ok) throw new Error(r.status);
+          const rel=await r.json();
+          el.textContent = (rel.body||"Sin notas disponibles.").slice(0,1200);
+        }catch(e){ el.textContent="No se pudieron cargar las notas."; }
+      })();
       document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
     })();
   </script>
